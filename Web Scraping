@@ -1,0 +1,14 @@
+#A sample of Code Web Scraping code 
+
+import requests
+from bs4 import BeautifulSoup
+
+URL = str(input("Enter the URL:"))
+response = requests.get(URL)
+soup = BeautifulSoup(response.text)
+titles =[title.text.strip() for title in soup.find_all('h3', class_='gs-c-promo-heading-- title')]
+
+for idx, title in enumerate(titles, start=1):
+
+    print(f"{idx}. {title}")
+
