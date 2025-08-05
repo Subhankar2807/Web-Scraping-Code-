@@ -5,10 +5,10 @@ from bs4 import BeautifulSoup
 
 URL = str(input("Enter the URL:"))
 response = requests.get(URL)
-soup = BeautifulSoup(response.text)
-titles =[title.text.strip() for title in soup.find_all('h3', class_='gs-c-promo-heading-- title')]
+soup = BeautifulSoup(response.content)
+headlines=soup.find_all('h2')
+for headline in headlines:
+    print(headline.text, "\n")
 
-for idx, title in enumerate(titles, start=1):
 
-    print(f"{idx}. {title}")
 
